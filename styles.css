@@ -1307,6 +1307,8 @@ body:not(.insurance-on) .price-basis.insured { color: var(--muted); }
 .intro h1 { margin: 0; }
 .wrist-preview {
   display: inline-flex;
+  margin-inline-start: auto;
+  max-width: 100%;
   align-items: center;
   gap: 9px;
   padding: 4px 10px 4px 4px;
