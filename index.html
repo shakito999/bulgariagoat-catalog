@@ -7,7 +7,7 @@
   <meta name="description" content="Каталог с часовници BulgariaGoat.">
   <title>BulgariaGoat | Часовници</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=grid-2">
 </head>
 <body>
   <a class="skip-link" href="#catalog">Към каталога</a>
@@ -21,8 +21,8 @@
         <span><strong>Доставка: 30 €</strong> <span class="sep">·</span> <strong>Застраховка: 6%</strong> — <strong class="policy-rec">силно препоръчителна</strong>, по избор.</span>
       </p>
       <label class="insurance-control" for="insuranceToggle">
-        <span class="control-label">Добави застраховка 6%</span>
-        <input type="checkbox" id="insuranceToggle" checked>
+        <span class="control-label">Застраховка</span>
+        <input type="checkbox" id="insuranceToggle" aria-label="Включи застраховка 6%" checked>
         <span class="switch" aria-hidden="true"></span>
         <span class="insurance-state" id="insuranceState" aria-live="polite">Включена</span>
       </label>
@@ -48,13 +48,11 @@
         <h1 id="pageTitle">Подбрани часовници</h1>
         <p class="lede" id="introLede" hidden></p>
       </div>
-      <div class="wrist-preview">
-        <div>
-          <h2>Datejust отблизо</h2>
-          <p>Разгледайте избрани модели Rolex Datejust в детайли. С камерата можете да видите как биха стояли на китката ви.</p>
-        </div>
-        <a href="https://shakito999.github.io/watch-28800/">Вижте ги на китката си</a>
-      </div>
+      <a class="wrist-preview" href="https://shakito999.github.io/watch-28800/">
+        <img src="assets/datejust-preview.webp" width="48" height="48" alt="">
+        <span><strong>Datejust на китката</strong><small>3D преглед и проба с камера</small></span>
+        <span class="preview-arrow" aria-hidden="true">↗</span>
+      </a>
       <dl hidden class="stat-grid" id="statGrid" aria-label="Обобщение">
         <div class="stat"><dt>Модели</dt><dd id="statProducts">1,218</dd></div>
         <div class="stat"><dt>Снимки</dt><dd id="statImages">2,965</dd></div>
@@ -69,29 +67,32 @@
           <label class="search-box" for="searchInput">
             <span class="visually-hidden">Търсене</span>
             <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-            <input type="search" id="searchInput" name="q" placeholder="Търси марка, модел или фабрика…" enterkeyhint="search">
+            <input type="search" id="searchInput" name="q" placeholder="Марка, модел или код" enterkeyhint="search">
             <button type="button" class="search-clear" id="searchClear" aria-label="Изчисти търсенето" hidden>×</button>
-          </label>
-          <label class="sort-box" for="sortSelect">
-            <span>Подреди</span>
-            <select id="sortSelect">
-              <option value="newest">Най-нови</option>
-              <option value="price-asc">Цена: ниска към висока</option>
-              <option value="price-desc">Цена: висока към ниска</option>
-              <option value="factory">Фабрика А–Я</option>
-              <option value="title">Име А–Я</option>
-            </select>
           </label>
         </form>
 
-        <div class="filters" role="group" aria-label="Филтри">
-          <select id="filterStore" hidden aria-hidden="true"><option value=""></option></select>
-          <label class="field" for="filterFactory"><span>Фабрика</span><select id="filterFactory"><option value="">Всички фабрики</option></select></label>
-          <label class="field" for="filterBrand"><span>Марка</span><select id="filterBrand"><option value="">Всички марки</option></select></label>
-          <label class="field" for="filterType"><span>Вид</span><select id="filterType"><option value="">Всички видове</option></select></label>
-          <label class="field" for="filterAvailability"><span>Наличност</span><select id="filterAvailability"><option value="">Всички</option></select></label>
-          <label class="field" for="filterPrice"><span>Цена</span><select id="filterPrice"><option value="">Всички цени</option></select></label>
-        </div>
+        <details class="filter-panel">
+          <summary class="filter-trigger">Филтри</summary>
+          <div class="filters" role="group" aria-label="Филтри">
+            <label class="field filter-sort" for="sortSelect">
+              <span>Сортиране</span>
+              <select id="sortSelect">
+                <option value="newest">Най-нови</option>
+                <option value="price-asc">Цена: ниска към висока</option>
+                <option value="price-desc">Цена: висока към ниска</option>
+                <option value="factory">Фабрика А–Я</option>
+                <option value="title">Име А–Я</option>
+              </select>
+            </label>
+            <select id="filterStore" hidden aria-hidden="true"><option value=""></option></select>
+            <label class="field" for="filterFactory"><span>Фабрика</span><select id="filterFactory"><option value="">Всички фабрики</option></select></label>
+            <label class="field" for="filterBrand"><span>Марка</span><select id="filterBrand"><option value="">Всички марки</option></select></label>
+            <label class="field" for="filterType"><span>Вид</span><select id="filterType"><option value="">Всички видове</option></select></label>
+            <label class="field" for="filterAvailability"><span>Наличност</span><select id="filterAvailability"><option value="">Всички</option></select></label>
+            <label class="field" for="filterPrice"><span>Цена</span><select id="filterPrice"><option value="">Всички цени</option></select></label>
+          </div>
+        </details>
 
         <div class="active-row" id="activeRow" hidden>
           <div class="active-chips" id="activeChips" aria-label="Активни филтри"></div>
@@ -119,7 +120,7 @@
         </div>
         <h2>Няма намерени резултати</h2>
         <p>Променете търсенето или филтрите.</p>
-        <button type="button" class="btn btn-primary" id="emptyClear">Изчисти търсенето and filters</button>
+        <button type="button" class="btn btn-primary" id="emptyClear">Изчисти търсенето и филтрите</button>
       </div>
 
       <div class="load-more-wrap">
@@ -145,6 +146,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=grid-2" defer></script>
 </body>
 </html>

@@ -394,7 +394,7 @@
   }
 
   // ---------- Rendering cards ----------
-  function cardHTML(p) {
+  function cardHTML(p, priority = false) {
     const first = (p.images && p.images[0]) || null;
     const price = priceDisplay(p);
     const factory = p.factory && p.factory !== 'Unspecified'
@@ -407,7 +407,7 @@
     if (p.isSoldOut) status = '<span class="badge badge-soldout">Изчерпан</span>';
     else if (p.isSpecialOffer) status = '<span class="badge badge-special">Специална оферта</span>';
     const imgTag = first
-      ? `<img src="${esc(first.thumb)}" width="${esc(first.width)}" height="${esc(first.height)}" alt="${esc(shortLabel(p, 120))}" loading="lazy" decoding="async">`
+      ? `<img src="${esc(first.thumb)}" width="${esc(first.width)}" height="${esc(first.height)}" alt="${esc(shortLabel(p, 120))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
       : '<span class="badge badge-store">Без снимка</span>';
     const title = esc(p.label || 'Часовник');
     const aria = esc(`Виж детайли: ${shortLabel(p, 90)}`);
@@ -457,7 +457,7 @@
     }
     const next = state.filtered.slice(state.shown, state.shown + PAGE_SIZE);
     if (next.length) {
-      els.productGrid.insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+      els.productGrid.insertAdjacentHTML('beforeend', next.map((p, index) => cardHTML(p, state.shown === 0 && index < 2)).join(''));
       state.shown += next.length;
     }
     const remaining = state.filtered.length - state.shown;

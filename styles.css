@@ -1293,47 +1293,73 @@ body:not(.insurance-on) .price-basis.insured { color: var(--muted); }
   }
 }
 
-/* Clean storefront */
+/* Compact catalog header and controls */
 [hidden] { display: none !important; }
-.intro { display: block; padding: 28px 0 16px; }
-.intro h1 { margin: 0; }
 .header-stats:empty { display: none; }
-
-.wrist-preview {
+.intro {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--accent-line);
-  border-radius: 12px;
-  background: var(--accent-soft);
+  gap: 8px 20px;
+  padding: 14px 0 10px;
 }
-.wrist-preview h2 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  color: var(--ink);
-}
-.wrist-preview p {
-  max-width: 62ch;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.wrist-preview a {
+.intro h1 { margin: 0; }
+.wrist-preview {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: var(--accent-dark);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+  gap: 9px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--accent-line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
   text-decoration: none;
 }
-.wrist-preview a:hover { text-decoration: underline; }
-.wrist-preview a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+.wrist-preview img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 5px;
+}
+.wrist-preview strong, .wrist-preview small { display: block; }
+.wrist-preview strong { font-size: 13px; }
+.wrist-preview small { font-size: 11px; color: var(--ink-soft); }
+.preview-arrow { margin-left: 6px; }
+.wrist-preview:hover strong { text-decoration: underline; }
+.search-panel { position: relative; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.search-row { padding-right: 99px; }
+.search-box input { height: 44px; font-size: 16px; }
+.filter-trigger {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 91px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.filter-trigger::-webkit-details-marker { display: none; }
+.filter-panel[open] .filter-trigger { color: white; background: var(--accent-dark); }
+.filter-panel:not([open]) > .filters { display: none; }
+.filter-panel .filters { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.filter-trigger:focus-visible, .wrist-preview:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .catalog { scroll-margin-top: 68px; }
+  .policy-inner { flex-wrap: nowrap; gap: 6px; }
+  .policy-copy { flex: 1 1 auto; font-size: 11px; }
+  .policy-icon { display: none; }
+  .insurance-control { flex: 0 0 auto; width: auto; min-height: 36px; padding: 3px 6px; }
+  .insurance-control .control-label, .insurance-state { display: none; }
+  .intro h1 { font-size: clamp(24px, 6vw, 29px); }
+  .results-bar { margin: 7px 0; }
+  .price-mode-note { width: auto; padding: 4px 6px; font-size: 10px; }
+}
