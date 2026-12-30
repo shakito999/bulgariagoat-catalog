@@ -1298,3 +1298,42 @@ body:not(.insurance-on) .price-basis.insured { color: var(--muted); }
 .intro { display: block; padding: 28px 0 16px; }
 .intro h1 { margin: 0; }
 .header-stats:empty { display: none; }
+
+.wrist-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.wrist-preview h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.wrist-preview p {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.wrist-preview a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent-dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.wrist-preview a:hover { text-decoration: underline; }
+.wrist-preview a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
