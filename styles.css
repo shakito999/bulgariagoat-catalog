@@ -1365,3 +1365,18 @@ body:not(.insurance-on) .price-basis.insured { color: var(--muted); }
   .results-bar { margin: 7px 0; }
   .price-mode-note { width: auto; padding: 4px 6px; font-size: 10px; }
 }
+
+.pricing-notice {
+  margin: 10px 0 0;
+  padding: 8px 11px;
+  border-inline-start: 3px solid #9a6f2d;
+  border-radius: 0 7px 7px 0;
+  background: #f7edda;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.pricing-notice strong { font-weight: 750; }
+@media (max-width: 720px) {
+  .pricing-notice { font-size: 12px; }
+}
